@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Team Records</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ticker" id="ticker" hidden><div class="track" id="track"></div></div>
+<div class="wrap">
+  <header>
+    <div><h1>Team<br>Records</h1><p>Every team, every score, every player in one place. The board re-ranks itself as points change.</p></div>
+    <div class="themes" role="group" aria-label="Colour theme">
+      <button class="sw" data-p="slate" aria-label="Slate theme, teal" title="Slate" aria-pressed="true"></button>
+      <button class="sw" data-p="plum" aria-label="Plum theme, wine purple" title="Plum" aria-pressed="false"></button>
+      <button class="sw" data-p="forest" aria-label="Forest theme, green" title="Forest" aria-pressed="false"></button>
+      <button class="sw" data-p="copper" aria-label="Copper theme, bronze" title="Copper" aria-pressed="false"></button>
+      <button id="theme" aria-label="Switch light or dark mode">Light / dark</button>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Summary">
+    <div><strong id="s-teams">0</strong><span>Teams</span></div>
+    <div><strong id="s-members">0</strong><span>Players</span></div>
+    <div><strong id="s-total">0</strong><span>Total points</span></div>
+    <div><strong id="s-top">–</strong><span>Leading team</span></div>
+  </section>
+
+  <section class="podium" id="podium" aria-label="Top three"></section>
+
+  <h2>Game dashboard</h2>
+  <section class="stats" id="dstats" aria-label="Match summary"></section>
+  <div class="chips" id="sportChips"></div>
+  <form class="add" id="addMatch">
+    <select name="sport" id="m-sport" aria-label="Sport"></select>
+    <select name="a" id="m-a" aria-label="First team"></select>
+    <input name="sa" type="number" min="0" value="0" required aria-label="First team score">
+    <input name="sb" type="number" min="0" value="0" required aria-label="Second team score">
+    <select name="b" id="m-b" aria-label="Second team"></select>
+    <select name="potm" id="m-potm" aria-label="Player of the match"></select>
+    <label class="chk"><input type="checkbox" name="award" checked> Add table points to the leaderboard (3 for a win, 1 each for a draw)</label>
+    <button class="primary" type="submit">Record match</button>
+  </form>
+  <div id="matches"></div>
+
+  <h2>Teams</h2>
+  <form class="add" id="addTeam">
+    <input name="team" placeholder="New team name" required maxlength="40" aria-label="Team name">
+    <input name="score" type="number" placeholder="Score" value="0" aria-label="Starting score">
+    <select name="sport" id="t-sport" required aria-label="Sport this team is entering"></select>
+    <input name="email" type="email" placeholder="Team contact email" required maxlength="80" aria-label="Team contact email">
+    <input name="phone" type="tel" placeholder="Phone, e.g. +91 98765 43210" required maxlength="20" aria-label="Team contact phone">
+    <button class="primary" type="submit">Add team</button>
+    <small class="note">Email and phone are required for every team and player so the organiser can verify them. They stay in this browser only.</small>
+  </form>
+
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search teams or players" aria-label="Search teams or players">
+    <select id="sportFilter" aria-label="Filter by sport"></select>
+    <select id="sort" aria-label="Sort teams">
+      <option value="score">Sort by score</option>
+      <option value="name">Sort by name</option>
+      <option value="members">Sort by players</option>
+    </select>
+  </div>
+
+  <main id="list"></main>
+  <div class="foot">
+    <button id="backup">Copy backup</button>
+    <button id="restore">Restore backup</button>
+    <button id="reset">Clear all records</button>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
