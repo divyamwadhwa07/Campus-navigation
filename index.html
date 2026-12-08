@@ -1,80 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Team Records</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f5">
+  <title>LPU Campus Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="ticker" id="ticker" hidden><div class="track" id="track"></div></div>
-<div class="wrap">
-  <header>
-    <div><h1>Team<br>Records</h1><p>Every team, every score, every player in one place. The board re-ranks itself as points change.</p></div>
-    <div class="themes" role="group" aria-label="Colour theme">
-      <button class="sw" data-p="slate" aria-label="Slate theme, teal" title="Slate" aria-pressed="true"></button>
-      <button class="sw" data-p="plum" aria-label="Plum theme, wine purple" title="Plum" aria-pressed="false"></button>
-      <button class="sw" data-p="forest" aria-label="Forest theme, green" title="Forest" aria-pressed="false"></button>
-      <button class="sw" data-p="copper" aria-label="Copper theme, bronze" title="Copper" aria-pressed="false"></button>
-      <button id="theme" aria-label="Switch light or dark mode">Light / dark</button>
-    </div>
-  </header>
+  <main class="app-shell">
+    <aside class="panel" aria-label="Campus search and place information">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="LPU Campus Map home" id="homeLink">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span><strong>Campus</strong><small>LOVELY PROFESSIONAL UNIVERSITY</small></span>
+        </a>
+        <button class="icon-button mobile-close" id="closePanel" aria-label="Close search panel" title="Close panel">×</button>
+      </header>
 
-  <section class="stats" aria-label="Summary">
-    <div><strong id="s-teams">0</strong><span>Teams</span></div>
-    <div><strong id="s-members">0</strong><span>Players</span></div>
-    <div><strong id="s-total">0</strong><span>Total points</span></div>
-    <div><strong id="s-top">–</strong><span>Leading team</span></div>
-  </section>
+      <section class="intro">
+        <p class="eyebrow"><span class="live-dot"></span> PHAGWARA, PUNJAB</p>
+        <h1>Find your<br><span>way around.</span></h1>
+        <p class="intro-copy">Search for a building or place on campus to see it on the map.</p>
+      </section>
 
-  <section class="podium" id="podium" aria-label="Top three"></section>
+      <form class="search" id="searchForm" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <label class="visually-hidden" for="placeSearch">Search campus buildings</label>
+        <input id="placeSearch" type="search" placeholder="Try ‘library’ or a building name" autocomplete="off" required>
+        <button type="submit" aria-label="Search places">Search</button>
+      </form>
+      <p class="search-hint" id="searchHint">Search results are limited to the LPU campus area.</p>
 
-  <h2>Game dashboard</h2>
-  <section class="stats" id="dstats" aria-label="Match summary"></section>
-  <div class="chips" id="sportChips"></div>
-  <form class="add" id="addMatch">
-    <select name="sport" id="m-sport" aria-label="Sport"></select>
-    <select name="a" id="m-a" aria-label="First team"></select>
-    <input name="sa" type="number" min="0" value="0" required aria-label="First team score">
-    <input name="sb" type="number" min="0" value="0" required aria-label="Second team score">
-    <select name="b" id="m-b" aria-label="Second team"></select>
-    <select name="potm" id="m-potm" aria-label="Player of the match"></select>
-    <label class="chk"><input type="checkbox" name="award" checked> Add table points to the leaderboard (3 for a win, 1 each for a draw)</label>
-    <button class="primary" type="submit">Record match</button>
-  </form>
-  <div id="matches"></div>
+      <section class="results-section" aria-live="polite" aria-label="Search results">
+        <div class="section-heading"><h2 id="resultsTitle">Explore the map</h2><span id="resultCount"></span></div>
+        <div id="results" class="results">
+          <div class="welcome-card">
+            <span class="welcome-icon" aria-hidden="true">⌖</span>
+            <div><strong>Where are you headed?</strong><p>Enter a building or place name above. We’ll show matching locations on the map.</p></div>
+          </div>
+        </div>
+      </section>
 
-  <h2>Teams</h2>
-  <form class="add" id="addTeam">
-    <input name="team" placeholder="New team name" required maxlength="40" aria-label="Team name">
-    <input name="score" type="number" placeholder="Score" value="0" aria-label="Starting score">
-    <select name="sport" id="t-sport" required aria-label="Sport this team is entering"></select>
-    <input name="email" type="email" placeholder="Team contact email" required maxlength="80" aria-label="Team contact email">
-    <input name="phone" type="tel" placeholder="Phone, e.g. +91 98765 43210" required maxlength="20" aria-label="Team contact phone">
-    <button class="primary" type="submit">Add team</button>
-    <small class="note">Email and phone are required for every team and player so the organiser can verify them. They stay in this browser only.</small>
-  </form>
+      <section class="place-card" id="placeCard" hidden aria-live="polite">
+        <div class="place-card-top"><span class="pin-badge" aria-hidden="true">⌖</span><button class="icon-button" id="clearPlace" aria-label="Clear selected place" title="Clear selected place">×</button></div>
+        <p class="eyebrow">SELECTED LOCATION</p>
+        <h2 id="placeName"></h2>
+        <p id="placeAddress" class="place-address"></p>
+        <a class="directions" id="directionsLink" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+      </section>
 
-  <div class="tools">
-    <input type="search" id="q" placeholder="Search teams or players" aria-label="Search teams or players">
-    <select id="sportFilter" aria-label="Filter by sport"></select>
-    <select id="sort" aria-label="Sort teams">
-      <option value="score">Sort by score</option>
-      <option value="name">Sort by name</option>
-      <option value="members">Sort by players</option>
-    </select>
-  </div>
+      <footer class="panel-footer"><span class="compass-small" aria-hidden="true">✳</span><span>Map data © OpenStreetMap contributors</span><button id="aboutButton" type="button">About</button></footer>
+    </aside>
 
-  <main id="list"></main>
-  <div class="foot">
-    <button id="backup">Copy backup</button>
-    <button id="restore">Restore backup</button>
-    <button id="reset">Clear all records</button>
-  </div>
-</div>
-<div id="toast" role="status" aria-live="polite"></div>
+    <section class="map-stage" aria-label="Interactive map of Lovely Professional University">
+      <div id="map" role="application" aria-label="Map. Use plus and minus buttons to zoom, or drag to move around."></div>
+      <div class="map-top-controls">
+        <button class="floating-button panel-toggle" id="openPanel" aria-label="Open search panel"><span aria-hidden="true">⌕</span><span>Search places</span></button>
+        <div class="map-status"><span class="live-dot"></span><span id="mapStatus">LPU campus</span></div>
+      </div>
+      <div class="map-controls">
+        <button class="floating-button locate" id="locateButton" aria-label="Show my location" title="Show my location"><span aria-hidden="true">◎</span></button>
+        <button class="floating-button recenter" id="recenterButton" aria-label="Return to LPU campus" title="Return to campus"><span aria-hidden="true">⌂</span></button>
+      </div>
+      <div class="map-credit">LOVELY PROFESSIONAL UNIVERSITY <span>·</span> PHAGWARA</div>
+    </section>
+  </main>
 
-<script src="script.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="aboutDialog" class="about-dialog">
+    <button class="icon-button dialog-close" id="closeAbout" aria-label="Close about dialog">×</button>
+    <p class="eyebrow">ABOUT THIS MAP</p>
+    <h2>LPU Campus Map</h2>
+    <p>Search for places indexed around Lovely Professional University. Results and map features depend on OpenStreetMap data availability.</p>
+    <p class="dialog-note">Map tiles © OpenStreetMap contributors. Place search powered by Nominatim.</p>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="script.js"></script>
 </body>
 </html>
