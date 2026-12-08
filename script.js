@@ -3,6 +3,7 @@
 
   var CAMPUS = { lat: 31.2559, lon: 75.7033 };
   var CAMPUS_BOUNDS = "75.675,31.278,75.733,31.232";
+  var CAMPUS_RADIUS_KM = 8;
   var mapElement = document.getElementById("map");
   var searchInput = document.getElementById("placeSearch");
   var resultsElement = document.getElementById("results");
@@ -15,6 +16,7 @@
   var activeRequest;
   var markers = [];
   var selectedMarker;
+  var requestStartedAt = 0;
 
   function showToast(message) {
     var toast = document.getElementById("toast");
@@ -63,7 +65,7 @@
   }
 
   function selectPlace(place, marker) {
-    selectedMarker = marker;
+    selectedMarker = marker || null;
     document.getElementById("placeName").textContent = place.name;
     document.getElementById("placeAddress").textContent = place.address || "Lovely Professional University, Phagwara, Punjab";
     document.getElementById("directionsLink").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(place.lat + "," + place.lon) + "&travelmode=walking";
@@ -89,6 +91,16 @@
     };
   }
 
+  function distanceFromCampus(place) {
+    var rad = Math.PI / 180;
+    var lat1 = CAMPUS.lat * rad;
+    var lat2 = place.lat * rad;
+    var dLat = (place.lat - CAMPUS.lat) * rad;
+    var dLon = (place.lon - CAMPUS.lon) * rad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
   function setEmpty(message, description) {
     resultsElement.replaceChildren();
     var box = document.createElement("div");
@@ -111,7 +123,7 @@
     resultsElement.replaceChildren();
     resultCount.textContent = places.length ? String(places.length) : "";
     if (!places.length) {
-      setEmpty("No places found", "Try another building name or a shorter search. Results come from mapped campus locations.");
+      setEmpty("No nearby places found", "Try a different spelling or a more specific name. The map search uses OpenStreetMap location data near LPU.");
       return;
     }
     places.forEach(function (place, index) {
@@ -139,58 +151,103 @@
     });
   }
 
+  function waitForRateLimit(signal) {
+    var delay = Math.max(0, 1100 - (Date.now() - requestStartedAt));
+    return new Promise(function (resolve, reject) {
+      if (signal.aborted) return reject(new DOMException("Search cancelled", "AbortError"));
+      var timeout = setTimeout(resolve, delay);
+      signal.addEventListener("abort", function () {
+        clearTimeout(timeout);
+        reject(new DOMException("Search cancelled", "AbortError"));
+      }, { once: true });
+    });
+  }
+
+  function requestPlaces(term, signal, contextual) {
+    var query = contextual ? term + ", Lovely Professional University, Phagwara, Punjab, India" : term;
+    var params = new URLSearchParams({
+      format: "jsonv2",
+      addressdetails: "1",
+      namedetails: "1",
+      limit: "20",
+      viewbox: CAMPUS_BOUNDS,
+      bounded: contextual ? "0" : "1",
+      q: query
+    });
+    return waitForRateLimit(signal).then(function () {
+      if (signal.aborted) throw new DOMException("Search cancelled", "AbortError");
+      requestStartedAt = Date.now();
+      return fetch("https://nominatim.openstreetmap.org/search?" + params.toString(), {
+        headers: { "Accept": "application/json" },
+        signal: signal
+      });
+    }).then(function (response) {
+      if (!response.ok) throw new Error("Search service returned " + response.status);
+      return response.json();
+    });
+  }
+
   function runSearch(query) {
     var term = query.trim();
     if (!term) return;
     if (activeRequest) activeRequest.abort();
     activeRequest = new AbortController();
-    searchHint.textContent = "Looking for “" + term + "” around LPU…";
+    var signal = activeRequest.signal;
+    searchHint.textContent = "Searching near LPU for “" + term + "”…";
     resultsTitle.textContent = "Searching";
     resultCount.textContent = "";
     document.getElementById("mapStatus").textContent = "Searching campus";
     removeMarkers();
     placeCard.hidden = true;
 
-    var url = "https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&namedetails=1&limit=8&bounded=1&viewbox=" + CAMPUS_BOUNDS + "&q=" + encodeURIComponent(term + ", Lovely Professional University, Punjab, India");
-    fetch(url, { headers: { "Accept": "application/json" }, signal: activeRequest.signal })
-      .then(function (response) {
-        if (!response.ok) throw new Error("Search service is unavailable");
-        return response.json();
-      })
-      .then(function (data) {
-        var places = data.map(normalizedPlace).filter(function (place) {
-          return Number.isFinite(place.lat) && Number.isFinite(place.lon);
-        });
-        resultsTitle.textContent = places.length ? "Places near you" : "Search results";
-        searchHint.textContent = places.length ? "Select a result to see its location." : "Search results are limited to places mapped around LPU.";
-        document.getElementById("mapStatus").textContent = places.length ? places.length + " places found" : "LPU campus";
-        renderResults(places);
-        if (!places.length) return;
-        var bounds = [];
-        places.forEach(function (place, index) {
-          var marker = L.marker([place.lat, place.lon], { icon: makePin(), title: place.name }).addTo(map);
-          var popup = document.createElement("div");
-          popup.className = "map-popup";
-          var title = document.createElement("strong");
-          title.textContent = place.name;
-          var line = document.createElement("span");
-          line.textContent = place.address;
-          popup.append(title, line);
-          marker.bindPopup(popup);
-          marker.on("click", function () { selectPlace(place, marker); });
-          markers.push(marker);
-          bounds.push([place.lat, place.lon]);
-          if (index === 0 && places.length === 1) selectPlace(place, marker);
-        });
-        if (places.length > 1) map.fitBounds(bounds, { padding: [70, 70], maxZoom: 18 });
-      })
-      .catch(function (error) {
-        if (error.name === "AbortError") return;
-        resultsTitle.textContent = "Search unavailable";
-        searchHint.textContent = "Please try again in a moment.";
-        document.getElementById("mapStatus").textContent = "LPU campus";
-        setEmpty("Couldn’t complete the search", "Check your internet connection and try again. The map can still be explored by dragging and zooming.");
+    requestPlaces(term, signal, false).then(function (data) {
+      var places = data.map(normalizedPlace).filter(function (place) {
+        return Number.isFinite(place.lat) && Number.isFinite(place.lon) && distanceFromCampus(place) <= CAMPUS_RADIUS_KM;
       });
+      if (places.length) return places;
+      return requestPlaces(term, signal, true).then(function (fallbackData) {
+        return fallbackData.map(normalizedPlace).filter(function (place) {
+          return Number.isFinite(place.lat) && Number.isFinite(place.lon) && distanceFromCampus(place) <= CAMPUS_RADIUS_KM;
+        });
+      });
+    }).then(function (places) {
+      if (signal.aborted) return;
+      places.sort(function (a, b) { return distanceFromCampus(a) - distanceFromCampus(b); });
+      var unique = [];
+      places.forEach(function (place) {
+        var duplicate = unique.some(function (other) { return other.name.toLowerCase() === place.name.toLowerCase() && Math.abs(other.lat - place.lat) < 0.0001 && Math.abs(other.lon - place.lon) < 0.0001; });
+        if (!duplicate) unique.push(place);
+      });
+      places = unique.slice(0, 12);
+      resultsTitle.textContent = places.length ? "Places near LPU" : "Search results";
+      searchHint.textContent = places.length ? "Select a result to see it on the map." : "No matching OpenStreetMap places were found near campus. Try another name.";
+      document.getElementById("mapStatus").textContent = places.length ? places.length + " places found" : "LPU campus";
+      renderResults(places);
+      if (!places.length) return;
+      var bounds = [];
+      places.forEach(function (place, index) {
+        var marker = L.marker([place.lat, place.lon], { icon: makePin(), title: place.name }).addTo(map);
+        var popup = document.createElement("div");
+        popup.className = "map-popup";
+        var title = document.createElement("strong");
+        title.textContent = place.name;
+        var line = document.createElement("span");
+        line.textContent = place.address;
+        popup.append(title, line);
+        marker.bindPopup(popup);
+        marker.on("click", function () { selectPlace(place, marker); });
+        markers.push(marker);
+        bounds.push([place.lat, place.lon]);
+      });
+      if (places.length === 1) selectPlace(places[0], markers[0]);
+      else map.fitBounds(bounds, { padding: [70, 70], maxZoom: 18 });
+    }).catch(function (error) {
+      if (error.name === "AbortError") return;
+      resultsTitle.textContent = "Search unavailable";
+      searchHint.textContent = "The place search service could not be reached. Check your connection and try again.";
+      document.getElementById("mapStatus").textContent = "LPU campus";
+      setEmpty("Search service unavailable", "The map itself is still available. Please retry in a moment; OpenStreetMap may limit requests temporarily.");
+    });
   }
 
   document.getElementById("searchForm").addEventListener("submit", function (event) {
@@ -204,14 +261,13 @@
       if (activeRequest) activeRequest.abort();
       removeMarkers();
       placeCard.hidden = true;
-      renderResults([]);
       resultsTitle.textContent = "Explore the map";
       searchHint.textContent = "Search results are limited to the LPU campus area.";
       document.getElementById("mapStatus").textContent = "LPU campus";
       setEmpty("Where are you headed?", "Enter a building or place name above. We’ll show matching locations on the map.");
       return;
     }
-    searchTimer = setTimeout(function () { runSearch(searchInput.value); }, 650);
+    searchTimer = setTimeout(function () { runSearch(searchInput.value); }, 900);
   });
 
   document.getElementById("recenterButton").addEventListener("click", function () {
@@ -236,7 +292,6 @@
     if (selectedMarker) selectedMarker.closePopup();
     document.getElementById("mapStatus").textContent = "LPU campus";
   });
-
   document.getElementById("locateButton").addEventListener("click", function () {
     if (!navigator.geolocation) return showToast("Location is not available in this browser.");
     showToast("Finding your location…");
@@ -247,7 +302,6 @@
       document.getElementById("mapStatus").textContent = "Your location";
     }, function () { showToast("Could not access location. Check your browser permissions."); }, { enableHighAccuracy: true, timeout: 10000 });
   });
-
   document.getElementById("openPanel").addEventListener("click", function () {
     document.querySelector(".panel").classList.add("panel-open");
     searchInput.focus();
@@ -260,7 +314,6 @@
   document.getElementById("aboutDialog").addEventListener("click", function (event) {
     if (event.target === this) this.close();
   });
-
   setTimeout(function () { map.invalidateSize(); }, 100);
   window.addEventListener("resize", function () { map.invalidateSize(); });
 }());

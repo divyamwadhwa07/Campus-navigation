@@ -16,68 +16,27 @@
   <main class="app-shell">
     <aside class="panel" aria-label="Campus search and place information">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="LPU Campus Map home" id="homeLink">
-          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span><strong>Campus</strong><small>LOVELY PROFESSIONAL UNIVERSITY</small></span>
-        </a>
+        <a class="brand" href="#" aria-label="LPU Campus Map home" id="homeLink"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span><strong>Campus</strong><small>LOVELY PROFESSIONAL UNIVERSITY</small></span></a>
         <button class="icon-button mobile-close" id="closePanel" aria-label="Close search panel" title="Close panel">×</button>
       </header>
-      <section class="intro">
-        <p class="eyebrow"><span class="live-dot"></span> PHAGWARA, PUNJAB</p>
-        <h1>Find your<br><span>way around.</span></h1>
-        <p class="intro-copy">Search for a building or place on campus to see it on the map.</p>
-      </section>
-      <form class="search" id="searchForm" role="search">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <label class="visually-hidden" for="placeSearch">Search campus buildings</label>
-        <input id="placeSearch" type="search" placeholder="Try ‘library’ or a building name" autocomplete="off" required>
-        <button type="submit" aria-label="Search places">Search</button>
-      </form>
+      <section class="intro"><p class="eyebrow"><span class="live-dot"></span> PHAGWARA, PUNJAB</p><h1>Find your<br><span>way around.</span></h1><p class="intro-copy">Search for a building or place on campus to see it on the map.</p></section>
+      <form class="search" id="searchForm" role="search"><span class="search-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="placeSearch">Search campus buildings</label><input id="placeSearch" type="search" placeholder="Try ‘library’ or a building name" autocomplete="off" required><button type="submit" aria-label="Search places">Search</button></form>
       <p class="search-hint" id="searchHint">Search results are limited to the LPU campus area.</p>
-      <section class="results-section" aria-live="polite" aria-label="Search results">
-        <div class="section-heading"><h2 id="resultsTitle">Explore the map</h2><span id="resultCount"></span></div>
-        <div id="results" class="results">
-          <div class="welcome-card">
-            <span class="welcome-icon" aria-hidden="true">⌖</span>
-            <div><strong>Where are you headed?</strong><p>Enter a building or place name above. We’ll show matching locations on the map.</p></div>
-          </div>
-        </div>
-      </section>
-      <section class="place-card" id="placeCard" hidden aria-live="polite">
-        <div class="place-card-top"><span class="pin-badge" aria-hidden="true">⌖</span><button class="icon-button" id="clearPlace" aria-label="Clear selected place" title="Clear selected place">×</button></div>
-        <p class="eyebrow">SELECTED LOCATION</p>
-        <h2 id="placeName"></h2>
-        <p id="placeAddress" class="place-address"></p>
-        <a class="directions" id="directionsLink" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
-      </section>
+      <section class="results-section" aria-live="polite" aria-label="Search results"><div class="section-heading"><h2 id="resultsTitle">Explore the map</h2><span id="resultCount"></span></div><div id="results" class="results"><div class="welcome-card"><span class="welcome-icon" aria-hidden="true">⌖</span><div><strong>Where are you headed?</strong><p>Enter a building or place name above. We’ll show matching locations on the map.</p></div></div></div></section>
+      <section class="place-card" id="placeCard" hidden aria-live="polite"><div class="place-card-top"><span class="pin-badge" aria-hidden="true">⌖</span><button class="icon-button" id="clearPlace" aria-label="Clear selected place" title="Clear selected place">×</button></div><p class="eyebrow">SELECTED LOCATION</p><h2 id="placeName"></h2><p id="placeAddress" class="place-address"></p><a class="directions" id="directionsLink" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a></section>
       <footer class="panel-footer"><span class="compass-small" aria-hidden="true">✳</span><span>Map data © OpenStreetMap contributors</span><button id="aboutButton" type="button">About</button></footer>
     </aside>
     <section class="map-stage" aria-label="Interactive map of Lovely Professional University">
       <div id="map" role="application" aria-label="Map. Use plus and minus buttons to zoom, or drag to move around."></div>
-      <div class="map-top-controls">
-        <div class="map-actions">
-          <button class="floating-button panel-toggle" id="openPanel" aria-label="Open search panel" aria-expanded="false"><span aria-hidden="true">⌕</span><span>Search places</span></button>
-          <button class="floating-button theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button>
-        </div>
-        <div class="map-status"><span class="live-dot"></span><span id="mapStatus">LPU campus</span></div>
-      </div>
-      <div class="map-controls">
-        <button class="floating-button locate" id="locateButton" aria-label="Show my location" title="Show my location"><span aria-hidden="true">◎</span></button>
-        <button class="floating-button recenter" id="recenterButton" aria-label="Return to LPU campus" title="Return to campus"><span aria-hidden="true">⌂</span></button>
-      </div>
+      <div class="map-top-controls"><div class="map-actions"><button class="floating-button panel-toggle" id="openPanel" aria-label="Open search panel" aria-expanded="false"><span aria-hidden="true">⌕</span><span>Search places</span></button><button class="floating-button theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button></div><div class="map-status"><span class="live-dot"></span><span id="mapStatus">LPU campus</span></div></div>
+      <div class="map-controls"><button class="floating-button locate" id="locateButton" aria-label="Show my location" title="Show my location"><span aria-hidden="true">◎</span></button><button class="floating-button recenter" id="recenterButton" aria-label="Return to LPU campus" title="Return to campus"><span aria-hidden="true">⌂</span></button></div>
       <div class="map-credit">LOVELY PROFESSIONAL UNIVERSITY <span>·</span> PHAGWARA</div>
     </section>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <dialog id="aboutDialog" class="about-dialog">
-    <button class="icon-button dialog-close" id="closeAbout" aria-label="Close about dialog">×</button>
-    <p class="eyebrow">ABOUT THIS MAP</p>
-    <h2>LPU Campus Map</h2>
-    <p>Search for places indexed around Lovely Professional University. Results and map features depend on OpenStreetMap data availability.</p>
-    <p class="dialog-note">Map tiles © OpenStreetMap contributors. Place search powered by Nominatim.</p>
-  </dialog>
+  <dialog id="aboutDialog" class="about-dialog"><button class="icon-button dialog-close" id="closeAbout" aria-label="Close about dialog">×</button><p class="eyebrow">ABOUT THIS MAP</p><h2>LPU Campus Map</h2><p>Search for places indexed around Lovely Professional University. Results and map features depend on OpenStreetMap data availability.</p><p class="dialog-note">Map tiles © OpenStreetMap contributors. Place search powered by Nominatim.</p></dialog>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
   <script src="theme.js"></script>
 </body>
 </html>
