@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light;
+  --palette-navy: #123458;
+  --palette-teal: #4E8D9C;
+  --palette-green: #85C79A;
+  --palette-cream: #EDF7BD;
+}
+
+/* Light theme: navy structure, teal controls, green accents, and a soft cream canvas. */
+:root:not([data-theme="dark"]) {
+  background: var(--palette-cream);
+  color: var(--palette-navy);
+}
+:root:not([data-theme="dark"]) body,
+:root:not([data-theme="dark"]) .app-shell,
+:root:not([data-theme="dark"]) .map-stage,
+:root:not([data-theme="dark"]) #map { background: var(--palette-cream); }
+:root:not([data-theme="dark"]) .panel { background: #f7fbe5; }
+:root:not([data-theme="dark"]) h1,
+:root:not([data-theme="dark"]) .brand strong,
+:root:not([data-theme="dark"]) .section-heading h2,
+:root:not([data-theme="dark"]) .place-card h2,
+:root:not([data-theme="dark"]) .about-dialog h2 { color: var(--palette-navy); }
+:root:not([data-theme="dark"]) h1 span,
+:root:not([data-theme="dark"]) .brand-mark span:first-child,
+:root:not([data-theme="dark"]) .welcome-icon,
+:root:not([data-theme="dark"]) .pin-badge,
+:root:not([data-theme="dark"]) .panel-footer .compass-small { color: var(--palette-teal); }
+:root:not([data-theme="dark"]) .brand-mark span:first-child,
+:root:not([data-theme="dark"]) .live-dot { background: var(--palette-green); }
+:root:not([data-theme="dark"]) .search button,
+:root:not([data-theme="dark"]) .directions,
+:root:not([data-theme="dark"]) .map-pin { background: var(--palette-teal); }
+:root:not([data-theme="dark"]) .search button:hover,
+:root:not([data-theme="dark"]) .directions:hover { background: var(--palette-navy); }
+:root:not([data-theme="dark"]) .search,
+:root:not([data-theme="dark"]) .welcome-card,
+:root:not([data-theme="dark"]) .result-item,
+:root:not([data-theme="dark"]) .place-card,
+:root:not([data-theme="dark"]) .about-dialog { border-color: #d7e5b3; }
+:root:not([data-theme="dark"]) .search,
+:root:not([data-theme="dark"]) .welcome-card,
+:root:not([data-theme="dark"]) .result-item,
+:root:not([data-theme="dark"]) .about-dialog { background: #fbfdec; }
+:root:not([data-theme="dark"]) .place-card,
+:root:not([data-theme="dark"]) #resultCount,
+:root:not([data-theme="dark"]) .welcome-icon,
+:root:not([data-theme="dark"]) .pin-badge { background: #e5f1c2; }
+:root:not([data-theme="dark"]) .floating-button,
+:root:not([data-theme="dark"]) .map-status { border-color: #d7e5b3; color: var(--palette-navy); }
+:root:not([data-theme="dark"]) .leaflet-control-zoom a { color: var(--palette-navy) !important; }
+:root:not([data-theme="dark"]) .leaflet-control-attribution a { color: var(--palette-teal) !important; }
+:root:not([data-theme="dark"]) .toast { background: var(--palette-navy); }
+
+/* Keep the optional dark appearance within the same four-color palette. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  background: #123458;
+  color: #EDF7BD;
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .app-shell,
+:root[data-theme="dark"] .panel { background: #123458; }
+:root[data-theme="dark"] .panel { border-right: 1px solid #4E8D9C; }
+:root[data-theme="dark"] .brand strong,
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] .section-heading h2,
+:root[data-theme="dark"] .place-card h2,
+:root[data-theme="dark"] .about-dialog h2 { color: #EDF7BD; }
+:root[data-theme="dark"] h1 span,
+:root[data-theme="dark"] .brand-mark span:first-child,
+:root[data-theme="dark"] .welcome-icon,
+:root[data-theme="dark"] .pin-badge { color: #85C79A; }
+:root[data-theme="dark"] .search button,
+:root[data-theme="dark"] .directions,
+:root[data-theme="dark"] .map-pin { background: #4E8D9C; }
+:root[data-theme="dark"] .search,
+:root[data-theme="dark"] .welcome-card,
+:root[data-theme="dark"] .place-card,
+:root[data-theme="dark"] .about-dialog { border-color: #4E8D9C; background: #193e61; }
+:root[data-theme="dark"] .result-item { background: transparent; }
+:root[data-theme="dark"] .result-item:hover,
+:root[data-theme="dark"] .result-item:focus-visible { background: #234b69; border-color: #4E8D9C; }
+:root[data-theme="dark"] .welcome-card strong,
+:root[data-theme="dark"] .result-copy strong,
+:root[data-theme="dark"] .search input { color: #EDF7BD; }
+:root[data-theme="dark"] .live-dot { background: #85C79A; box-shadow: 0 0 0 3px #234b69; }
+:root[data-theme="dark"] .floating-button,
+:root[data-theme="dark"] .map-status { border-color: #4E8D9C; }
+:root[data-theme="dark"] .toast { background: #EDF7BD; color: #123458; }
