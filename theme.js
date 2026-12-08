@@ -14,7 +14,7 @@
     toggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
     toggle.querySelector(".theme-icon").textContent = dark ? "☀" : "☾";
     toggle.querySelector(".theme-label").textContent = dark ? "Light mode" : "Dark mode";
-    metaTheme.setAttribute("content", dark ? "#171c1a" : "#f6f7f5");
+    metaTheme.setAttribute("content", dark ? "#123458" : "#EDF7BD");
     try { localStorage.setItem("campus-map-theme", theme); } catch (error) {}
   }
 
