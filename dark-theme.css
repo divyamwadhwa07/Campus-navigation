@@ -1,0 +1,51 @@
+/* Map-first layout: keep the campus map full-screen and reveal search on demand. */
+.app-shell{grid-template-columns:minmax(0,1fr)}
+.panel{position:absolute;top:0;bottom:0;left:0;width:min(390px,calc(100vw - 44px));height:100%;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:10px 0 40px rgba(25,36,25,.2)}
+.panel.panel-open{transform:translateX(0)}
+.map-actions{display:flex;align-items:center;gap:8px;pointer-events:auto}
+.theme-toggle{min-width:42px}
+.theme-toggle .theme-icon{font-size:17px!important}
+.panel-toggle{display:flex}
+@media(max-width:760px){.panel{position:absolute;top:0;bottom:0;left:0;width:min(390px,calc(100% - 44px));height:100%;transform:translateX(-105%)}.panel.panel-open{transform:translateX(0)}.panel.has-selection{transform:translateY(0)}.map-actions{gap:6px}.theme-toggle{width:42px;padding:0}.theme-toggle .theme-label{display:none}}
+
+/* Dark appearance for the whole navigation interface. */
+:root[data-theme="dark"]{color-scheme:dark;background:#111614;color:#e7ece7}
+:root[data-theme="dark"] body,:root[data-theme="dark"] .app-shell{background:#111614;color:#e7ece7}
+:root[data-theme="dark"] .panel{background:#191f1c;box-shadow:10px 0 40px rgba(0,0,0,.4)}
+:root[data-theme="dark"] .brand strong,:root[data-theme="dark"] h1,:root[data-theme="dark"] .section-heading h2,:root[data-theme="dark"] .place-card h2,:root[data-theme="dark"] .about-dialog h2{color:#e9eee8}
+:root[data-theme="dark"] .brand small,:root[data-theme="dark"] .intro-copy,:root[data-theme="dark"] .search-hint,:root[data-theme="dark"] .eyebrow,:root[data-theme="dark"] .place-address,:root[data-theme="dark"] .panel-footer{color:#9aa69c}
+:root[data-theme="dark"] .brand-mark span:nth-child(2){background:#71866e}
+:root[data-theme="dark"] .brand-mark span:nth-child(3){background:#465b48}
+:root[data-theme="dark"] .live-dot{background:#91b581;box-shadow:0 0 0 3px #29372a}
+:root[data-theme="dark"] .search{border-color:#343d37;background:#202723;box-shadow:none}
+:root[data-theme="dark"] .search input{color:#e7ece7}
+:root[data-theme="dark"] .search input::placeholder{color:#89958b}
+:root[data-theme="dark"] .search-icon{color:#a7b49f}
+:root[data-theme="dark"] .section-heading h2{color:#e0e7df}
+:root[data-theme="dark"] #resultCount,:root[data-theme="dark"] .welcome-icon,:root[data-theme="dark"] .pin-badge{background:#2b382d;color:#b5c7ab}
+:root[data-theme="dark"] .welcome-card,:root[data-theme="dark"] .place-card{border-color:#303a33;background:#202723}
+:root[data-theme="dark"] .welcome-card strong{color:#dce5d8}
+:root[data-theme="dark"] .welcome-card p,:root[data-theme="dark"] .result-copy small{color:#9aa69b}
+:root[data-theme="dark"] .result-item{background:transparent}
+:root[data-theme="dark"] .result-item:hover,:root[data-theme="dark"] .result-item:focus-visible{border-color:#3a483d;background:#242d27}
+:root[data-theme="dark"] .result-copy strong{color:#dce5d8}
+:root[data-theme="dark"] .result-number,:root[data-theme="dark"] .result-arrow{color:#a0b295}
+:root[data-theme="dark"] .icon-button,:root[data-theme="dark"] .panel-footer button{color:#a6b0a5}
+:root[data-theme="dark"] .icon-button:hover,:root[data-theme="dark"] .panel-footer button:hover{background:#2c352f;color:#f0f4ee}
+:root[data-theme="dark"] .panel-footer{border-color:#303832}
+:root[data-theme="dark"] .map-stage,:root[data-theme="dark"] #map{background:#18201b}
+:root[data-theme="dark"] #map .leaflet-tile{filter:invert(1) hue-rotate(180deg) brightness(.78) contrast(1.08)}
+:root[data-theme="dark"] .leaflet-control-attribution{color:#d0d7cf!important;background:rgba(24,30,27,.88)!important}
+:root[data-theme="dark"] .leaflet-control-attribution a{color:#b4c8ad!important}
+:root[data-theme="dark"] .leaflet-control-zoom{box-shadow:0 4px 18px rgba(0,0,0,.36)!important}
+:root[data-theme="dark"] .leaflet-control-zoom a{background:#202723!important;color:#d4dfd0!important}
+:root[data-theme="dark"] .leaflet-control-zoom-in{border-color:#333e36!important}
+:root[data-theme="dark"] .floating-button,:root[data-theme="dark"] .map-status,:root[data-theme="dark"] .map-credit{border-color:#364039;background:rgba(29,36,32,.95);color:#d5ded2}
+:root[data-theme="dark"] .floating-button:hover{background:#303a33}
+:root[data-theme="dark"] .map-credit{background:rgba(29,36,32,.88);color:#b2beb0}
+:root[data-theme="dark"] .map-popup strong{color:#273128}
+:root[data-theme="dark"] .map-popup span{color:#667064}
+:root[data-theme="dark"] .about-dialog{border-color:#364039;background:#1c231f;color:#e4eae3}
+:root[data-theme="dark"] .about-dialog p:not(.eyebrow){color:#a9b3a8}
+:root[data-theme="dark"] .about-dialog::backdrop{background:rgba(0,0,0,.58)}
+:root[data-theme="dark"] .toast{background:#e2e9df;color:#1c241d}
